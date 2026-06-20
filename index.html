@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MeridianFlow Consulting — High Performance B2B Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // Tailwind CDN configuration (keeps defaults, we rely on custom CSS variables)
+      tailwindConfig = {
+        theme: {
+          extend: {}
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      :root{
+        --mf-navy: #083951; /* deep navy blue from logo */
+        --mf-teal: #15b3b2; /* vibrant teal/cyan from logo */
+        --mf-off:  #f4f5f6; /* clean off-white / light gray */
+        --mf-dark: #0b2b39;
+      }
+
+      .brand-navy{ color:var(--mf-navy) }
+      .brand-teal{ color:var(--mf-teal) }
+      .bg-off{ background-color:var(--mf-off) }
+      .bg-navy{ background-color:var(--mf-navy) }
+      .bg-teal{ background-color:var(--mf-teal) }
+      .border-teal{ border-color:var(--mf-teal) }
+
+      /* Subtle hero pattern */
+      .hero-pattern{
+        background-image: radial-gradient(circle at center, rgba(21,179,178,0.06), transparent 30%), linear-gradient(135deg, rgba(8,57,81,0.04), transparent 40%);
+      }
+
+      /* Modal backdrop animation */
+      .modal-backdrop{
+        background: rgba(2,6,23,0.6);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        will-change: backdrop-filter;
+      }
+
+      /* Improve focus outlines */
+      :focus{ outline: 2px solid rgba(21,179,178,0.25); outline-offset: 2px }
+
+      body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+    </style>
+  </head>
+  <body class="text-gray-800 bg-off antialiased leading-relaxed">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/60 backdrop-blur-md shadow-sm">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex items-center justify-between h-20">
+          <a href="#" class="flex items-center gap-4">
+            <img src="Gemini_Generated_Image_rpm07hrpm07hrpm0.png" alt="MeridianFlow Consulting logo" class="h-12 w-auto object-contain">
+            <span class="sr-only">MeridianFlow Consulting</span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#framework" class="hover:text-[color:var(--mf-navy)]">Our Framework</a>
+            <a href="#process" class="hover:text-[color:var(--mf-navy)]">The Process</a>
+            <a href="#who" class="hover:text-[color:var(--mf-navy)]">Who We Help</a>
+          </nav>
+
+          <div class="flex items-center gap-4">
+            <a id="ctaTop" href="#contact" class="hidden md:inline-block px-4 py-2 rounded-md font-semibold text-white" style="background:linear-gradient(90deg,var(--mf-navy),var(--mf-teal));">Optimize Your Pipeline</a>
+
+            <!-- Mobile menu button -->
+            <button id="mobileBtn" aria-label="Open menu" class="md:hidden p-2 rounded-md focus:ring-2 focus:ring-[color:var(--mf-teal)]">
+              <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[color:var(--mf-navy)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile nav panel -->
+      <div id="mobileNav" class="md:hidden hidden border-t bg-white">
+        <div class="px-5 py-4 flex flex-col gap-3">
+          <a href="#framework" class="py-2">Our Framework</a>
+          <a href="#process" class="py-2">The Process</a>
+          <a href="#who" class="py-2">Who We Help</a>
+          <a id="mobileCta" href="#contact" class="mt-2 px-4 py-2 rounded-md text-white font-semibold" style="background:linear-gradient(90deg,var(--mf-navy),var(--mf-teal));">Optimize Your Pipeline</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero-pattern bg-gradient-to-b from-white to-[color:var(--mf-off)]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[color:var(--mf-dark)] leading-tight">
+                High-performance client acquisition systems for growth-focused B2B teams
+              </h1>
+              <p class="mt-4 text-gray-600 max-w-2xl text-lg">
+                We design strategic pipelines that remove conversion friction, optimize seller effort, and turn outreach into predictable revenue. Systems thinking meets hands-on delivery.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-4">
+                <a href="#contact" class="inline-flex items-center gap-3 px-5 py-3 rounded-md text-white font-semibold shadow" style="background:linear-gradient(90deg,var(--mf-navy),var(--mf-teal));">Start Optimization</a>
+                <a href="#framework" class="inline-flex items-center gap-3 px-5 py-3 rounded-md border border-gray-200 text-[color:var(--mf-navy)] font-medium">View Our Framework</a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <!-- Decorative geometric card to echo the logo -->
+              <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden shadow-lg bg-white flex items-center justify-center">
+                <svg viewBox="0 0 600 600" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="1">
+                      <stop offset="0%" stop-color="var(--mf-navy)" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="var(--mf-teal)" stop-opacity="0.95" />
+                    </linearGradient>
+                    <filter id="f1" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="10" result="b"/>
+                      <feBlend in="SourceGraphic" in2="b" mode="normal"/>
+                    </filter>
+                  </defs>
+
+                  <rect width="100%" height="100%" fill="#fff"/>
+
+                  <g transform="translate(50,50)">
+                    <path d="M80 420 L220 160 L300 260 L420 60 L520 420 Z" fill="url(#g1)" opacity="0.12"/>
+                    <path d="M40 480 C140 200, 300 200, 380 480" stroke="url(#g1)" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.95"/>
+                    <path d="M60 420 L220 220 L300 300 L420 120 L520 420" stroke="rgba(8,57,81,0.08)" stroke-width="6" fill="none"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Value Proposition -->
+      <section id="problem" class="py-16">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-[color:var(--mf-navy)]">Stop losing momentum to conversion friction</h2>
+            <p class="mt-3 text-gray-600 max-w-2xl mx-auto">Many B2B teams pour resources into outreach and content without fixing the systemic leaks. We approach your pipeline as an interconnected system — reducing wasted effort and lifting conversion rates.</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-white rounded-xl shadow-sm">
+              <h3 class="font-semibold text-[color:var(--mf-navy)]">Lead Friction</h3>
+              <p class="mt-2 text-sm text-gray-600">Unclear next steps, slow qualification, and handoff gaps increase drop-off. We map and streamline every touchpoint.</p>
+            </div>
+
+            <div class="p-6 bg-white rounded-xl shadow-sm">
+              <h3 class="font-semibold text-[color:var(--mf-navy)]">Wasted Outreach Energy</h3>
+              <p class="mt-2 text-sm text-gray-600">Sales teams waste time on low-fit targets. We align targeting, messaging, and sequencing with measurable signals.</p>
+            </div>
+
+            <div class="p-6 bg-white rounded-xl shadow-sm">
+              <h3 class="font-semibold text-[color:var(--mf-navy)]">Conversion Gaps</h3>
+              <p class="mt-2 text-sm text-gray-600">Low conversion from meetings to opportunities signals process issues; we instrument better handoffs, content, and incentives.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services / Framework -->
+      <section id="framework" class="py-16 bg-gradient-to-b from-white to-[color:var(--mf-off)]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-[color:var(--mf-navy)]">Our Framework</h2>
+            <p class="mt-3 text-gray-600 max-w-2xl mx-auto">A three-pillar approach to deliver consistent pipeline performance and predictable revenue.</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+              <h3 class="text-lg font-semibold">Strategic Alignment</h3>
+              <p class="mt-2 text-sm text-gray-600">Align GTM, product positioning, and ICP to ensure all initiatives compound rather than collide.</p>
+              <ul class="mt-4 text-sm text-gray-600 space-y-2">
+                <li>ICP & Account Prioritization</li>
+                <li>Value Messaging & Positioning</li>
+                <li>Business-focused OKRs</li>
+              </ul>
+            </article>
+
+            <article class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+              <h3 class="text-lg font-semibold">Systems Optimization</h3>
+              <p class="mt-2 text-sm text-gray-600">Optimize tooling, routing, and data flows so your sellers work smarter at scale.</p>
+              <ul class="mt-4 text-sm text-gray-600 space-y-2">
+                <li>Tech Stack Rationalization</li>
+                <li>Data-driven Routing & Alerts</li>
+                <li>Playbook Automation</li>
+              </ul>
+            </article>
+
+            <article class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+              <h3 class="text-lg font-semibold">Conversion Flow</h3>
+              <p class="mt-2 text-sm text-gray-600">Design conversion journeys that reduce friction and accelerate decision velocity.</p>
+              <ul class="mt-4 text-sm text-gray-600 space-y-2">
+                <li>Meeting-to-PoC Playbooks</li>
+                <li>Qualification & Momentum Signals</li>
+                <li>Revenue Ops Integration</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section id="process" class="py-16">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-[color:var(--mf-navy)]">The Process</h2>
+            <p class="mt-3 text-gray-600 max-w-2xl mx-auto">We move from audit to deployment in focused sprints with measurable outcomes.</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="p-5 text-center">
+              <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center bg-[color:var(--mf-teal)] text-white font-bold">1</div>
+              <h4 class="mt-3 font-semibold">Discover</h4>
+              <p class="text-sm text-gray-600">Audit your pipeline and data to find high-leverage opportunities.</p>
+            </div>
+
+            <div class="p-5 text-center">
+              <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center bg-[color:var(--mf-navy)] text-white font-bold">2</div>
+              <h4 class="mt-3 font-semibold">Design</h4>
+              <p class="text-sm text-gray-600">Co-design playbooks and routing rules that reduce friction.</p>
+            </div>
+
+            <div class="p-5 text-center">
+              <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center bg-[color:var(--mf-teal)] text-white font-bold">3</div>
+              <h4 class="mt-3 font-semibold">Deliver</h4>
+              <p class="text-sm text-gray-600">Implement changes in your stack and train teams for adoption.</p>
+            </div>
+
+            <div class="p-5 text-center">
+              <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center bg-[color:var(--mf-navy)] text-white font-bold">4</div>
+              <h4 class="mt-3 font-semibold">Measure</h4>
+              <p class="text-sm text-gray-600">Track signals and outcomes; iterate until metrics move reliably.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who We Help -->
+      <section id="who" class="py-16 bg-gradient-to-b from-white to-[color:var(--mf-off)]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="text-center">
+            <h2 class="text-2xl font-bold text-[color:var(--mf-navy)]">Who We Help</h2>
+            <p class="mt-3 text-gray-600 max-w-2xl mx-auto">We partner with subscription leaders, product-led sales teams, and enterprise sellers who need predictable pipeline.</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-white rounded-lg shadow">
+              <h4 class="font-semibold">SaaS GTM Leaders</h4>
+              <p class="text-sm text-gray-600 mt-2">Drive better-qualified pipeline with lower CAC and higher win rates.</p>
+            </div>
+            <div class="p-6 bg-white rounded-lg shadow">
+              <h4 class="font-semibold">Revenue Ops</h4>
+              <p class="text-sm text-gray-600 mt-2">Operationalize routing, data quality, and playbook automation.</p>
+            </div>
+            <div class="p-6 bg-white rounded-lg shadow">
+              <h4 class="font-semibold">Enterprise Sellers</h4>
+              <p class="text-sm text-gray-600 mt-2">Shorten sales cycles with momentum-focused conversion flows.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact / Lead Capture -->
+      <section id="contact" class="py-16">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8">
+          <div class="bg-white rounded-2xl shadow p-8">
+            <h3 class="text-xl font-bold text-[color:var(--mf-navy)]">Talk to MeridianFlow</h3>
+            <p class="mt-2 text-gray-600">Share a few details and we'll propose a pragmatic next step to improve your pipeline.</p>
+
+            <form id="contactForm" class="mt-6 space-y-4" novalidate>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Corporate Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@company.com" class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-[color:var(--mf-teal)] px-4 py-2" />
+                <p id="emailErr" class="text-sm text-red-600 mt-1 hidden">Please enter a valid corporate email (no gmail/yahoo addresses).</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Website URL</label>
+                <input id="website" name="website" type="url" placeholder="https://yourcompany.com" class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-[color:var(--mf-teal)] px-4 py-2" />
+                <p id="siteErr" class="text-sm text-red-600 mt-1 hidden">Please enter a valid website URL (include http:// or https://)</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Message / Notes</label>
+                <textarea id="message" name="message" rows="4" placeholder="Briefly describe your challenge or goal" class="mt-1 block w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-[color:var(--mf-teal)] px-4 py-2"></textarea>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <button type="submit" class="px-5 py-3 rounded-md text-white font-semibold" style="background:linear-gradient(90deg,var(--mf-navy),var(--mf-teal));">Request a Consultation</button>
+                <p id="formMsg" class="text-sm text-green-700 hidden">Thanks — we'll be in touch within 48 hours.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer with policy links -->
+    <footer class="border-t bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="Gemini_Generated_Image_rpm07hrpm07hrpm0.png" alt="MeridianFlow logo" class="h-10 w-auto object-contain">
+          <span class="text-sm text-gray-600">© <span id="year"></span> MeridianFlow Consulting</span>
+        </div>
+
+        <div class="flex items-center gap-6 text-sm">
+          <button class="text-gray-600 hover:text-[color:var(--mf-navy)]" data-modal="terms">Terms & Conditions</button>
+          <button class="text-gray-600 hover:text-[color:var(--mf-navy)]" data-modal="privacy">Privacy Policy</button>
+          <button class="text-gray-600 hover:text-[color:var(--mf-navy)]" data-modal="cookies">Cookie Policy</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modalContainer">
+      <!-- Terms -->
+      <div id="terms" class="fixed inset-0 hidden items-center justify-center p-6" aria-hidden="true">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="relative z-20 max-w-3xl w-full bg-white rounded-xl shadow-xl overflow-auto max-h-[90vh] p-6">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-lg font-bold">Terms & Conditions</h3>
+            <button class="text-gray-500 hover:text-gray-800" data-close="terms">Close</button>
+          </div>
+          <hr class="my-4" />
+          <div class="prose max-w-none text-sm text-gray-700">
+            <p>These Terms & Conditions govern your use of services provided by MeridianFlow Consulting, a B2B consulting firm focused on pipeline optimization and systems design. By engaging our services or contacting us through this website, you agree to these terms.</p>
+
+            <h4>Scope of Services</h4>
+            <p>MeridianFlow provides advisory and implementation services related to sales systems, revenue operations, and conversion optimization. All project scopes will be defined in a written engagement letter or statement of work and may include discovery workshops, technical configuration, training, and delivery sprints.</p>
+
+            <h4>Fees and Payment</h4>
+            <p>Fees are quoted in writing. Unless otherwise agreed, invoices are payable within 30 days. MeridianFlow reserves the right to suspend work for overdue invoices. Any expenses incurred on behalf of the client will be billed with documentation.</p>
+
+            <h4>Confidentiality</h4>
+            <p>Each party agrees to protect the other's confidential information. MeridianFlow will not disclose client confidential information except as necessary to perform the services or as required by law.</p>
+
+            <h4>Limitation of Liability</h4>
+            <p>To the maximum extent permitted by law, MeridianFlow's liability for claims arising from this agreement is limited to fees actually paid for the affected services. MeridianFlow is not liable for indirect, special, or consequential damages, including lost profits.</p>
+
+            <h4>Termination</h4>
+            <p>Either party may terminate services per the terms in the signed engagement documents. On termination, outstanding fees for delivered work become immediately due.</p>
+
+            <h4>Governing Law</h4>
+            <p>These terms are governed by the laws of the jurisdiction where MeridianFlow is domiciled. Any disputes will be resolved through mediation or arbitration as agreed in the engagement contract.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy -->
+      <div id="privacy" class="fixed inset-0 hidden items-center justify-center p-6" aria-hidden="true">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="relative z-20 max-w-3xl w-full bg-white rounded-xl shadow-xl overflow-auto max-h-[90vh] p-6">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-lg font-bold">Privacy Policy</h3>
+            <button class="text-gray-500 hover:text-gray-800" data-close="privacy">Close</button>
+          </div>
+          <hr class="my-4" />
+          <div class="prose max-w-none text-sm text-gray-700">
+            <p>MeridianFlow Consulting (“we”, “us”, “our”) is committed to protecting the privacy of the businesses and representatives who contact us. This policy explains how we collect, use, disclose, and protect personal data.</p>
+
+            <h4>Information We Collect</h4>
+            <p>We collect contact details (such as your business email, name, and phone), company website URLs, and any information you provide in messages or during consultations. We may also collect technical information like IP addresses for security and analytics.</p>
+
+            <h4>How We Use Your Data</h4>
+            <p>We use contact information to respond to inquiries, propose services, and deliver engagements. We may use aggregated, non-identifying information for analytics and product improvement. We do not sell personal data.</p>
+
+            <h4>Data Retention</h4>
+            <p>We retain contact information for as long as necessary to respond to inquiries and provide services, or as required by law. If you request deletion of data, we will remove personal data from active systems subject to legal or contractual obligations.</p>
+
+            <h4>Third Party Services</h4>
+            <p>We may use service providers for email, scheduling, analytics, and infrastructure. These providers process data only on our instructions and are required to protect the data.</p>
+
+            <h4>Your Rights</h4>
+            <p>You may request access, correction, or deletion of personal data we hold about you by contacting us. We will respond to valid requests in accordance with applicable law.</p>
+
+            <h4>Security</h4>
+            <p>We implement reasonable administrative, technical, and physical safeguards to protect data. However, no transmission over the internet is 100% secure.</p>
+
+            <h4>Contact</h4>
+            <p>If you have questions about this policy or our data practices, contact us by email at privacy@meridianflow.example (or via the contact form on this site).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cookies -->
+      <div id="cookies" class="fixed inset-0 hidden items-center justify-center p-6" aria-hidden="true">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="relative z-20 max-w-3xl w-full bg-white rounded-xl shadow-xl overflow-auto max-h-[90vh] p-6">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-lg font-bold">Cookie Policy</h3>
+            <button class="text-gray-500 hover:text-gray-800" data-close="cookies">Close</button>
+          </div>
+          <hr class="my-4" />
+          <div class="prose max-w-none text-sm text-gray-700">
+            <p>We use cookies and similar technologies on this site to provide essential functionality, analyze usage, and improve our services for business visitors. This policy describes the types of cookies we use and how to manage them.</p>
+
+            <h4>Essential Cookies</h4>
+            <p>Essential cookies are required for core site functionality (navigation, security). These cookies enable basic features and cannot be disabled without affecting the site’s operation.</p>
+
+            <h4>Analytics Cookies</h4>
+            <p>We may use analytics cookies to understand site usage and performance. These collect aggregated, anonymous data about visits and interactions to help improve the user experience.</p>
+
+            <h4>Managing Cookies</h4>
+            <p>Most browsers allow you to control cookies through settings. Disabling cookies may affect site features. If you have questions about our cookie use, contact privacy@meridianflow.example.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Small utilities
+      const byId = id => document.getElementById(id);
+
+      // Year update
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile nav toggle
+      const mobileBtn = document.getElementById('mobileBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      let mobileOpen = false;
+      mobileBtn.addEventListener('click', () => {
+        mobileOpen = !mobileOpen;
+        mobileNav.classList.toggle('hidden', !mobileOpen);
+      });
+
+      // Header & mobile CTA behavior: scroll to contact and close mobile nav
+      const ctaTopBtn = document.getElementById('ctaTop');
+      const mobileCtaBtn = document.getElementById('mobileCta');
+      const contactSection = document.getElementById('contact');
+
+      function scrollToContactAndCloseMobile(){
+        if(contactSection){
+          contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if(mobileNav && !mobileNav.classList.contains('hidden')){
+          mobileNav.classList.add('hidden');
+          mobileOpen = false;
+        }
+      }
+
+      if(ctaTopBtn) ctaTopBtn.addEventListener('click', (e) => { e.preventDefault(); scrollToContactAndCloseMobile(); });
+      if(mobileCtaBtn) mobileCtaBtn.addEventListener('click', (e) => { e.preventDefault(); scrollToContactAndCloseMobile(); });
+
+      // Modal logic
+      const modalButtons = document.querySelectorAll('[data-modal]');
+      modalButtons.forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-modal')));
+      });
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+
+      function openModal(id){
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.classList.remove('hidden');
+        el.setAttribute('aria-hidden','false');
+        // lock scroll
+        document.documentElement.style.overflow = 'hidden';
+      }
+
+      function closeModal(id){
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.classList.add('hidden');
+        el.setAttribute('aria-hidden','true');
+        // restore scroll
+        document.documentElement.style.overflow = '';
+      }
+
+      // Close modal on backdrop click or ESC
+      document.addEventListener('click', (e) => {
+        const modals = ['terms','privacy','cookies'];
+        modals.forEach(id => {
+          const el = document.getElementById(id);
+          if(el && !el.classList.contains('hidden')){
+            const content = el.querySelector('.relative.z-20');
+            if(content && !content.contains(e.target) && !e.target.matches('[data-modal]')){
+              closeModal(id);
+            }
+          }
+        })
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape'){
+          ['terms','privacy','cookies'].forEach(id=> closeModal(id));
+        }
+      });
+
+      // Contact form validation
+      const contactForm = document.getElementById('contactForm');
+      const emailInput = document.getElementById('email');
+      const websiteInput = document.getElementById('website');
+      const emailErr = document.getElementById('emailErr');
+      const siteErr = document.getElementById('siteErr');
+      const formMsg = document.getElementById('formMsg');
+
+      function isCorporateEmail(email){
+        if(!email) return false;
+        const banned = ['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com'];
+        const parts = email.toLowerCase().split('@');
+        if(parts.length !== 2) return false;
+        const domain = parts[1];
+        return !banned.includes(domain);
+      }
+
+      function validURL(url){
+        if(!url) return false;
+        try{ new URL(url); return true; }catch(e){ return false }
+      }
+
+      contactForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        let ok = true;
+        const emailVal = emailInput.value.trim();
+        const siteVal = websiteInput.value.trim();
+
+        if(!isCorporateEmail(emailVal)){
+          emailErr.classList.remove('hidden'); ok = false;
+        } else { emailErr.classList.add('hidden'); }
+
+        if(siteVal && !validURL(siteVal)){
+          siteErr.classList.remove('hidden'); ok = false;
+        } else { siteErr.classList.add('hidden'); }
+
+        if(!ok) return;
+
+        // Simulate success — in a real deployment submit via fetch to backend
+        formMsg.classList.remove('hidden');
+        contactForm.reset();
+        setTimeout(()=> formMsg.classList.add('hidden'), 8000);
+        alert('Thanks — your request was received. We will follow up within 48 hours.');
+      });
+    </script>
+  </body>
+</html>
